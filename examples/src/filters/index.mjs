@@ -8,6 +8,7 @@ export { default as backdropBlur } from './backdropBlur.mjs';
 export { default as bevel } from './bevel.mjs';
 export { default as bloom } from './bloom.mjs';
 export { default as blur } from './blur.mjs';
+export { default as boxShadow } from './box-shadow.mjs';
 export { default as bulgePinch } from './bulge-pinch.mjs';
 export { default as colorGradient } from './color-gradient.mjs';
 export { default as colorMap } from './color-map.mjs';
