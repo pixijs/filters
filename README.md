@@ -43,6 +43,7 @@ If all else failes, you can manually download the bundled file from the [release
 | **BackdropBlurFilter**<br>_pixi-filters/backdrop-blur_<br>[View demo][BackdropBlur_demo]                 | ![backdrop-blur](https://filters.pixijs.download/main/screenshots/backdrop-blur.png?v=3)                             |
 | **BevelFilter**<br>_pixi-filters/bevel_<br>[View demo][Bevel_demo]                                       | ![bevel](https://filters.pixijs.download/main/screenshots/bevel.png?v=3)                             |
 | **BloomFilter**<br>_pixi-filters/bloom_<br>[View demo][Bloom_demo]                                       | ![bloom](https://filters.pixijs.download/main/screenshots/bloom.png?v=3)                             |
+| **BoxShadowFilter**<br>_pixi-filters/box-shadow_<br>[View demo][BoxShadow_demo]                         | ![box-shadow](https://filters.pixijs.download/main/screenshots/box-shadow.png?v=1)                   |
 | **BulgePinchFilter**<br>_pixi-filters/bulge-pinch_<br>[View demo][BulgePinch_demo]                       | ![bulge-pinch](https://filters.pixijs.download/main/screenshots/bulge-pinch.gif?v=3)                 |
 | **ColorGradientFilter**<br>_pixi-filters/color-gradient_<br>[View demo][ColorGradient_demo]              | ![color-gradient](https://filters.pixijs.download/main/screenshots/color-gradient.png?v=3)           |
 | **ColorMapFilter**<br>_pixi-filters/color-map_<br>[View demo][ColorMap_demo]                             | ![color-map](https://filters.pixijs.download/main/screenshots/color-map.png?v=3)                     |
@@ -126,6 +127,7 @@ API documention can be found [here](http://pixijs.io/filters/docs/).
 [BackdropBlur_demo]: https://filters.pixijs.download/main/examples/index.html?enabled=BackdropBlurFilter
 [Bevel_demo]: https://filters.pixijs.download/main/examples/index.html?enabled=BevelFilter
 [Bloom_demo]: https://filters.pixijs.download/main/examples/index.html?enabled=BloomFilter
+[BoxShadow_demo]: https://filters.pixijs.download/main/examples/index.html?enabled=BoxShadowFilter
 [BulgePinch_demo]: https://filters.pixijs.download/main/examples/index.html?enabled=BulgePinchFilter
 [ColorGradient_demo]: https://filters.pixijs.download/main/examples/index.html?enabled=ColorGradientFilter
 [ColorMap_demo]: https://filters.pixijs.download/main/examples/index.html?enabled=ColorMapFilter

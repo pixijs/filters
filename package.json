@@ -33,6 +33,11 @@
       "require": "./lib/bloom/index.js",
       "types": "./lib/bloom/index.d.ts"
     },
+    "./box-shadow": {
+      "import": "./lib/box-shadow/index.mjs",
+      "require": "./lib/box-shadow/index.js",
+      "types": "./lib/box-shadow/index.d.ts"
+    },
     "./bulge-pinch": {
       "import": "./lib/bulge-pinch/index.mjs",
       "require": "./lib/bulge-pinch/index.js",
@@ -273,6 +278,7 @@
       "scripts"
     ],
     "deployFiles": "{dist,screenshots,examples,docs,demo}/**",
-    "moduleSource": "src/{,*/}index.ts"
+    "moduleSource": "src/{,*/}index.ts",
+    "jestConfig": "jest.config.mjs"
   }
 }
