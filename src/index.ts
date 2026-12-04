@@ -4,6 +4,7 @@ export * from './ascii';
 export * from './backdrop-blur';
 export * from './bevel';
 export * from './bloom';
+export * from './box-shadow';
 export * from './bulge-pinch';
 export * from './color-gradient';
 export * from './color-map';
