@@ -232,21 +232,18 @@
     "lib",
     "dist"
   ],
-  "eslintConfig": {
-    "extends": "@pixi/eslint-config"
-  },
   "dependencies": {
     "@types/gradient-parser": "^0.1.2"
   },
   "devDependencies": {
-    "@pixi/eslint-config": "^4.0.1",
-    "@pixi/extension-scripts": "^2.4.0",
+    "@pixi/eslint-config": "^6.0.0",
+    "@pixi/extension-scripts": "^5.0.0",
     "@pixi/webdoc-template": "^2.2.3",
     "@webdoc/cli": "^2.2.0",
     "copyfiles": "^2.4.1",
     "fs-extra": "^7.0.1",
     "gifencoder": "^2.0.1",
-    "gradient-parser": "^1.0.2",
+    "gradient-parser": "~1.0.2",
     "npm-run-all": "^4.1.5",
     "pixi.js": "^8.0.0-X",
     "pre-commit": "^1.2.2",
