@@ -18,23 +18,35 @@ jobs:
       SOURCE_DIR: 'deploy'
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - name: Install xvfb
-      run: sudo apt-get install xvfb
-    - name: Use Node.js 20
-      uses: actions/setup-node@v4
+    - uses: actions/checkout@v7
+    - name: Use Node.js 24
+      uses: actions/setup-node@v7
       with:
-        node-version: 20
+        node-version: 24
+    # Cache Chrome between runs; it's downloaded explicitly below
+    - name: Cache Puppeteer Chrome
+      uses: actions/cache@v6
+      with:
+        path: ~/.cache/puppeteer
+        key: puppeteer-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+    # Install scripts are skipped: gifencoder's optional `canvas` dependency can't
+    # build on Node 24 and isn't used, and Chrome is installed explicitly below
     - name: Install Dependencies
-      run: npm ci
-    # Workaround with Electron in Ubuntu 24+
-    # See: https://github.com/electron/electron/issues/42510
-    - name: Tune the Environment
+      run: npm ci --ignore-scripts
+    # Chrome's runtime shared libraries (Ubuntu 24+ runners may lack some)
+    - name: Install Chrome Dependencies
       run: |
-        sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+        sudo apt-get update
+        sudo apt-get install -y libasound2t64 libgbm1 libnss3 libxss1 || sudo apt-get install -y libasound2 libgbm1 libnss3 libxss1
+    # Ubuntu 23.10+ restricts unprivileged user namespaces, which Chrome's sandbox needs
+    # See: https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md
+    - name: Tune the Environment
+      run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+    - name: Ensure Chrome is Installed
+      run: npx puppeteer browsers install chrome
 
     - name: Build for Distribution
-      run: xvfb-run --auto-servernum npm run dist
+      run: npm run dist
 
     # All the below are deploy-related steps
     - name: Extract Branch Name
@@ -75,6 +87,6 @@ jobs:
     # Automatically attach browser files to release
     - name: Upload to Release
       if: github.event_name == 'release'
-      uses: softprops/action-gh-release@v1
+      uses: softprops/action-gh-release@v3
       with:
         files: dist/*
