@@ -78,6 +78,20 @@
             "filename": "bloom"
         },
         {
+            "name": "BoxShadowFilter",
+            "filename": "box-shadow",
+            "options": {
+                "offset": {
+                    "x": 0,
+                    "y": 8
+                },
+                "blur": 16,
+                "borderRadius": 12,
+                "color": "rgba(0, 0, 0, 0.6)"
+            },
+            "fishOnly": true
+        },
+        {
             "name": "BulgePinchFilter",
             "frame": "bulge-pinch-0",
             "options": {
