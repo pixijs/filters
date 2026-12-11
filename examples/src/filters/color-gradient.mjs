@@ -96,7 +96,7 @@ export default function ()
                 {
                     filter = new ColorGradientFilter({ css });
                 }
-                catch (e)
+                catch
                 {
                     inputStyle.border = '2px solid red';
 

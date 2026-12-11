@@ -1,9 +1,17 @@
-const { Container, Graphics, Rectangle, RenderTexture, RendererType, UniformGroup } = require('pixi.js');
-const { KawaseBlurFilter } = require('../../lib');
-const assert = require('node:assert/strict');
-
-module.exports = async function verifyKawaseBlur(renderer)
+/* global PIXI */
+globalThis.verifyKawaseBlur = async function verifyKawaseBlur(renderer)
 {
+    const { Container, Graphics, Rectangle, RenderTexture, RendererType, UniformGroup } = PIXI;
+    const { KawaseBlurFilter } = PIXI.filters;
+
+    function equal(actual, expected, description)
+    {
+        if (actual !== expected)
+        {
+            throw new Error(description + ': expected ' + String(expected) + ', got ' + String(actual));
+        }
+    }
+
     // Observe the values submitted to the filter manager even when CI has no WebGPU adapter.
     for (const quality of [1, 2, 3, 4])
     {
@@ -32,27 +40,40 @@ module.exports = async function verifyKawaseBlur(renderer)
             },
             applyFilter(applied)
             {
-                assert.equal(snapshots.length, submitted + 1);
-                assert.equal(applied.groups[1].resources[0], snapshots[submitted++]);
+                equal(snapshots.length, submitted + 1, 'WebGPU offset snapshots before draw');
+                equal(applied.groups[1].resources[0], snapshots[submitted++], 'bound per-pass resource');
             },
         };
 
         filter.apply(manager, input, input, true);
-        assert.equal(submitted, quality);
+        equal(submitted, quality, 'number of submitted passes');
         snapshots.forEach((snapshot, index) =>
         {
             const offset = filter.kernels[index] + 0.5;
 
-            assert.deepEqual(Array.from(snapshot.uniforms.uOffset), [Math.fround(offset / 32), Math.fround(offset / 16)]);
+            equal(snapshot.uniforms.uOffset[0], Math.fround(offset / 32), 'horizontal offset');
+            equal(snapshot.uniforms.uOffset[1], Math.fround(offset / 16), 'vertical offset');
         });
-        assert.equal(filter.resources.kawaseBlurUniforms, group);
-        assert.equal(filter.uniforms, group.uniforms);
+        equal(filter.resources.kawaseBlurUniforms, group, 'restored public uniform group');
+        equal(filter.uniforms, group.uniforms, 'public uniforms after draw');
 
         // A failed draw must not leave a renderer-specific resource in the public slot.
         filter.quality = 1;
-        manager.applyFilter = () => { throw new Error('draw failed'); };
-        assert.throws(() => filter.apply(manager, input, input, true), /draw failed/);
-        assert.equal(filter.resources.kawaseBlurUniforms, group);
+        const failure = new Error('draw failed');
+
+        manager.applyFilter = () => { throw failure; };
+        let drawError;
+
+        try
+        {
+            filter.apply(manager, input, input, true);
+        }
+        catch (error)
+        {
+            drawError = error;
+        }
+        equal(drawError, failure, 'draw exception propagation');
+        equal(filter.resources.kawaseBlurUniforms, group, 'restored public uniform group');
         filter.destroy();
         input.destroy(true);
     }
@@ -80,7 +101,7 @@ module.exports = async function verifyKawaseBlur(renderer)
         context.drawImage(renderer.canvas, 0, 0);
         const pixels = context.getImageData(0, 0, width, height).data;
 
-        assert(pixels.some((value, index) => index % 4 === 0 && value > 0 && value < 255), 'Expected a nonempty blur');
+        equal(pixels.some((value, index) => index % 4 === 0 && value > 0 && value < 255), true, 'nonempty blur');
 
         scene.destroy({ children: true });
 
@@ -108,7 +129,7 @@ module.exports = async function verifyKawaseBlur(renderer)
             const expected = await render(reference);
             const differing = actual.reduce((count, value, index) => count + (value !== expected[index]), 0);
 
-            assert.equal(differing, 0, `${JSON.stringify(options)} frame ${frame}`);
+            equal(differing, 0, `${JSON.stringify(options)} frame ${frame}`);
         }
         filter.destroy();
         reference.forEach((pass) => pass.destroy());
