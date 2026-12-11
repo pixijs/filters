@@ -8,7 +8,7 @@ globalThis.verifyKawaseBlur = async function verifyKawaseBlur(renderer)
     {
         if (actual !== expected)
         {
-            throw new Error(description + ': expected ' + String(expected) + ', got ' + String(actual));
+            throw new Error(`${description}: expected ${String(expected)}, got ${String(actual)}`);
         }
     }
 
