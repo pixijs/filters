@@ -1,4 +1,4 @@
-/* global PIXI, savePng, saveFrame, screenshotsDone */
+/* global PIXI, savePng, saveFrame, screenshotsDone, verifyKawaseBlur */
 const { Application, Assets, Container, Sprite, Texture, ...pixi } = PIXI;
 const filters = PIXI.filters;
 
@@ -41,6 +41,8 @@ async function run()
         useBackBuffer: true,
         hello: true,
     });
+
+    await verifyKawaseBlur(app.renderer);
 
     Assets.addBundle('assets', [
         { alias: 'previewBackground', src: `${assetPath}/preview_background.png` },
