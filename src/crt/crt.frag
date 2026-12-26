@@ -68,7 +68,7 @@ void main(void)
     if (uNoise[0] > 0.0 && uNoise[1] > 0.0)
     {
         float n = noise(vTextureCoord);
-        finalColor += vec4(n, n, n, finalColor.a);
+        finalColor.rgb += vec3(n * finalColor.a);
     }
 
     if (uVignette[0] > 0.)

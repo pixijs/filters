@@ -35,7 +35,7 @@ fn mainFragment(
 
   if (uNoise[0] > 0.0 && uNoise[1] > 0.0)
   {
-    color += vec4<f32>(vec3<f32>(noise(uv)), color.a);
+    color += vec4<f32>(vec3<f32>(noise(uv) * color.a), 0.0);
   }
 
   if (crtUniforms.uVignette[0] > 0.)
